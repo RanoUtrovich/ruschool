@@ -31,17 +31,27 @@
         "Segoe UI",
         Arial,
         sans-serif;
-
       background: #f5f6f8;
       color: #172033;
       -webkit-text-size-adjust: 100%;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
     }
 
     /* ===== ВЕРХНЯЯ ПАНЕЛЬ ===== */
 
     .topbar {
       width: 100%;
-      background: #ffffff;
+      background: #fff;
       border-bottom: 1px solid #e6e9ef;
     }
 
@@ -49,7 +59,7 @@
       width: 100%;
       max-width: 1200px;
       margin: 0 auto;
-      padding: 16px 20px;
+      padding: 14px 20px;
 
       display: flex;
       align-items: center;
@@ -57,16 +67,14 @@
     }
 
     .logo {
-      font-size: 23px;
+      font-size: 22px;
       font-weight: 800;
-      letter-spacing: -0.5px;
+      color: #2867d8;
     }
 
     .profile {
       width: 40px;
       height: 40px;
-      flex: 0 0 40px;
-
       border-radius: 50%;
       background: #eef1f6;
 
@@ -83,8 +91,15 @@
       width: 100%;
       max-width: 1200px;
       margin: 0 auto;
-
       padding: 24px 20px 90px;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
     }
 
     .welcome {
@@ -95,7 +110,6 @@
       margin: 0 0 6px;
       font-size: 30px;
       line-height: 1.15;
-      letter-spacing: -0.7px;
     }
 
     .welcome p {
@@ -107,34 +121,26 @@
     .section-title {
       margin: 0 0 14px;
       font-size: 19px;
-      line-height: 1.2;
     }
 
     /* ===== СТАТИСТИКА ===== */
 
     .stats {
-      width: 100%;
-
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
-
       margin-bottom: 26px;
     }
 
     .stat {
-      min-width: 0;
-
-      background: #ffffff;
+      background: #fff;
       border: 1px solid #e6e9ef;
       border-radius: 15px;
-
       padding: 18px;
     }
 
     .stat-label {
       margin-bottom: 9px;
-
       color: #788195;
       font-size: 13px;
     }
@@ -142,34 +148,24 @@
     .stat-number {
       font-size: 27px;
       font-weight: 800;
-      line-height: 1;
     }
 
     /* ===== БЫСТРЫЕ ДЕЙСТВИЯ ===== */
 
     .actions {
-      width: 100%;
-
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
-
       margin-bottom: 26px;
     }
 
     .action {
       width: 100%;
-      min-width: 0;
-
+      background: #fff;
       border: 1px solid #e6e9ef;
-      background: #ffffff;
       border-radius: 14px;
-
       padding: 16px;
-
       text-align: left;
-      font-family: inherit;
-      cursor: pointer;
     }
 
     .action-icon {
@@ -179,7 +175,6 @@
 
     .action-title {
       margin-bottom: 4px;
-
       color: #2f80ed;
       font-size: 14px;
       font-weight: 700;
@@ -188,29 +183,20 @@
     .action-text {
       color: #788195;
       font-size: 12px;
-      line-height: 1.35;
     }
 
     /* ===== РАСПИСАНИЕ ===== */
 
     .schedule {
-      width: 100%;
-
-      background: #ffffff;
+      background: #fff;
       border: 1px solid #e6e9ef;
       border-radius: 16px;
-
       overflow: hidden;
     }
 
     .schedule-header {
       padding: 17px 18px;
       border-bottom: 1px solid #e6e9ef;
-
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
     }
 
     .schedule-header h2 {
@@ -218,16 +204,9 @@
       font-size: 17px;
     }
 
-    .date {
-      color: #788195;
-      font-size: 12px;
-      white-space: nowrap;
-    }
-
     .empty {
-      min-height: 250px;
-
-      padding: 40px 20px;
+      min-height: 230px;
+      padding: 35px 20px;
 
       display: flex;
       flex-direction: column;
@@ -248,15 +227,252 @@
     }
 
     .empty p {
-      max-width: 360px;
       margin: 0;
-
       color: #788195;
       font-size: 13px;
-      line-height: 1.4;
     }
 
-    /* ===== НИЖНЯЯ НАВИГАЦИЯ ===== */
+    /* ===== ЗАГОЛОВКИ СТРАНИЦ ===== */
+
+    .page-heading {
+      margin-bottom: 20px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .page-heading h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    .primary-button {
+      border: 0;
+      border-radius: 11px;
+      background: #2f80ed;
+      color: white;
+      padding: 12px 17px;
+      font-weight: 700;
+    }
+
+    .secondary-button {
+      border: 1px solid #dfe3ea;
+      border-radius: 11px;
+      background: white;
+      color: #172033;
+      padding: 11px 16px;
+      font-weight: 600;
+    }
+
+    /* ===== ПОИСК ===== */
+
+    .search-box {
+      margin-bottom: 16px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 14px 16px;
+
+      border: 1px solid #dfe3ea;
+      border-radius: 12px;
+      outline: none;
+      background: #fff;
+    }
+
+    .search-box input:focus {
+      border-color: #2f80ed;
+    }
+
+    /* ===== СПИСОК УЧЕНИКОВ ===== */
+
+    .students-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .student-card {
+      width: 100%;
+      padding: 17px;
+
+      background: #fff;
+      border: 1px solid #e6e9ef;
+      border-radius: 14px;
+
+      text-align: left;
+    }
+
+    .student-name {
+      margin-bottom: 5px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .student-info {
+      color: #788195;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .student-status {
+      display: inline-block;
+      margin-top: 9px;
+      padding: 5px 9px;
+
+      border-radius: 20px;
+      background: #eef5ff;
+      color: #2f80ed;
+
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* ===== ФОРМА ===== */
+
+    .form-card {
+      background: #fff;
+      border: 1px solid #e6e9ef;
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .form-section {
+      margin-bottom: 24px;
+    }
+
+    .form-section h2 {
+      margin: 0 0 15px;
+      font-size: 17px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      color: #4e586b;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+
+      padding: 12px 13px;
+
+      border: 1px solid #dfe3ea;
+      border-radius: 10px;
+
+      background: #fff;
+      color: #172033;
+      outline: none;
+    }
+
+    .field textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: #2f80ed;
+    }
+
+    .form-buttons {
+      display: flex;
+      gap: 10px;
+      padding-top: 5px;
+    }
+
+    /* ===== ПРОСМОТР КАРТОЧКИ ===== */
+
+    .detail-card {
+      background: #fff;
+      border: 1px solid #e6e9ef;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .detail-header {
+      padding: 20px;
+      border-bottom: 1px solid #e6e9ef;
+    }
+
+    .detail-name {
+      margin-bottom: 5px;
+      font-size: 23px;
+      font-weight: 800;
+    }
+
+    .detail-body {
+      padding: 20px;
+    }
+
+    .detail-section {
+      margin-bottom: 22px;
+    }
+
+    .detail-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .detail-section h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+    }
+
+    .detail-row {
+      padding: 8px 0;
+      border-bottom: 1px solid #f0f1f4;
+
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .detail-row:last-child {
+      border-bottom: 0;
+    }
+
+    .detail-label {
+      color: #788195;
+      font-size: 13px;
+    }
+
+    .detail-value {
+      text-align: right;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .delete-button {
+      margin-top: 20px;
+      border: 1px solid #f0caca;
+      border-radius: 10px;
+      background: #fff;
+      color: #d64545;
+      padding: 10px 14px;
+      font-weight: 600;
+    }
+
+    /* ===== НИЖНЕЕ МЕНЮ ===== */
 
     .bottom-nav {
       display: none;
@@ -283,40 +499,29 @@
         padding: 14px 16px;
       }
 
-      .logo {
-        font-size: 21px;
-      }
-
-      .profile {
-        width: 38px;
-        height: 38px;
-        flex-basis: 38px;
-      }
-
       .container {
-        padding: 21px 14px 88px;
-      }
-
-      .welcome {
-        margin-bottom: 22px;
+        padding: 21px 14px 90px;
       }
 
       .welcome h1 {
         font-size: 25px;
       }
 
-      .welcome p {
-        font-size: 14px;
+      .page-heading {
+        align-items: flex-start;
       }
 
-      .section-title {
-        font-size: 18px;
+      .page-heading h1 {
+        font-size: 25px;
+      }
+
+      .primary-button {
+        padding: 10px 12px;
+        font-size: 13px;
       }
 
       .stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 9px;
-        margin-bottom: 24px;
       }
 
       .stat {
@@ -324,47 +529,47 @@
         border-radius: 13px;
       }
 
-      .stat-label {
-        font-size: 12px;
-      }
-
       .stat-number {
         font-size: 23px;
       }
 
       .actions {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 9px;
-        margin-bottom: 24px;
       }
 
       .action {
         padding: 14px;
-        border-radius: 13px;
       }
 
-      .action-icon {
-        font-size: 20px;
-      }
-
-      .action-title {
-        font-size: 13px;
-      }
-
-      .action-text {
-        font-size: 11px;
-      }
-
-      .schedule-header {
+      .form-card {
         padding: 15px;
       }
 
-      .empty {
-        min-height: 220px;
-        padding: 30px 15px;
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
       }
 
-      /* Нижнее меню */
+      .field.full {
+        grid-column: auto;
+      }
+
+      .form-buttons {
+        flex-direction: column;
+      }
+
+      .form-buttons button {
+        width: 100%;
+      }
+
+      .detail-row {
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .detail-value {
+        text-align: left;
+      }
 
       .bottom-nav {
         position: fixed;
@@ -377,7 +582,7 @@
 
         padding-bottom: env(safe-area-inset-bottom);
 
-        background: rgba(255, 255, 255, 0.98);
+        background: rgba(255,255,255,.98);
         border-top: 1px solid #e6e9ef;
 
         display: grid;
@@ -398,7 +603,6 @@
         color: #788195;
 
         font-size: 10px;
-        line-height: 1;
       }
 
       .nav-icon {
@@ -411,51 +615,28 @@
         font-weight: 700;
       }
     }
-
-    /* ===== ОЧЕНЬ МАЛЕНЬКИЕ ЭКРАНЫ ===== */
-
-    @media (max-width: 380px) {
-
-      .container {
-        padding-left: 11px;
-        padding-right: 11px;
-      }
-
-      .stats,
-      .actions {
-        gap: 7px;
-      }
-
-      .stat {
-        padding: 13px;
-      }
-
-      .action {
-        padding: 12px;
-      }
-
-      .welcome h1 {
-        font-size: 23px;
-      }
-    }
   </style>
 </head>
 
 <body>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="logo">Ru School</div>
-      <div class="profile">R</div>
-    </div>
-  </header>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="logo">ruschool</div>
+    <div class="profile">R</div>
+  </div>
+</header>
 
-  <main class="container">
+<main class="container">
 
-    <section class="welcome">
+  <!-- ===== ГЛАВНАЯ ===== -->
+
+  <section id="homePage" class="page active">
+
+    <div class="welcome">
       <h1>Добро пожаловать 👋</h1>
       <p>Панель управления школой</p>
-    </section>
+    </div>
 
     <h2 class="section-title">Сегодня</h2>
 
@@ -463,7 +644,7 @@
 
       <div class="stat">
         <div class="stat-label">Ученики</div>
-        <div class="stat-number">0</div>
+        <div class="stat-number" id="studentCount">0</div>
       </div>
 
       <div class="stat">
@@ -487,7 +668,7 @@
 
     <section class="actions">
 
-      <button class="action">
+      <button class="action" onclick="showPage('addStudentPage')">
         <div class="action-icon">👨‍🎓</div>
         <div class="action-title">Добавить ученика</div>
         <div class="action-text">Создать карточку ученика</div>
@@ -519,7 +700,6 @@
 
       <div class="schedule-header">
         <h2>Сегодняшние занятия</h2>
-        <div class="date">Сегодня</div>
       </div>
 
       <div class="empty">
@@ -530,36 +710,701 @@
 
     </section>
 
-  </main>
+  </section>
 
-  <nav class="bottom-nav">
 
-    <a href="#" class="nav-item active">
-      <span class="nav-icon">🏠</span>
-      Главная
-    </a>
+  <!-- ===== УЧЕНИКИ ===== -->
 
-    <a href="#" class="nav-item">
-      <span class="nav-icon">👨‍🎓</span>
-      Ученики
-    </a>
+  <section id="studentsPage" class="page">
 
-    <a href="#" class="nav-item">
-      <span class="nav-icon">📅</span>
-      Расписание
-    </a>
+    <div class="page-heading">
 
-    <a href="#" class="nav-item">
-      <span class="nav-icon">📝</span>
-      Заявки
-    </a>
+      <h1>Ученики</h1>
 
-    <a href="#" class="nav-item">
-      <span class="nav-icon">☰</span>
-      Ещё
-    </a>
+      <button
+        class="primary-button"
+        onclick="showPage('addStudentPage')"
+      >
+        + Добавить
+      </button>
 
-  </nav>
+    </div>
+
+    <div class="search-box">
+      <input
+        type="search"
+        id="studentSearch"
+        placeholder="Поиск по имени ученика..."
+        oninput="renderStudents()"
+      >
+    </div>
+
+    <div id="studentsList" class="students-list"></div>
+
+  </section>
+
+
+  <!-- ===== ДОБАВЛЕНИЕ УЧЕНИКА ===== -->
+
+  <section id="addStudentPage" class="page">
+
+    <div class="page-heading">
+
+      <h1>Новый ученик</h1>
+
+    </div>
+
+    <form id="studentForm" class="form-card">
+
+      <!-- Ученик -->
+
+      <div class="form-section">
+
+        <h2>👨‍🎓 Ученик</h2>
+
+        <div class="form-grid">
+
+          <div class="field full">
+            <label>ФИО ученика *</label>
+            <input
+              type="text"
+              id="studentName"
+              required
+              placeholder="Например: Иванов Иван Иванович"
+            >
+          </div>
+
+          <div class="field">
+            <label>Дата рождения</label>
+            <input
+              type="date"
+              id="studentBirth"
+            >
+          </div>
+
+          <div class="field">
+            <label>Класс</label>
+            <input
+              type="text"
+              id="studentClass"
+              placeholder="Например: 7 класс"
+            >
+          </div>
+
+          <div class="field full">
+            <label>Город</label>
+            <input
+              type="text"
+              id="studentCity"
+              placeholder="Город проживания"
+            >
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Родитель -->
+
+      <div class="form-section">
+
+        <h2>👨‍👩‍👦 Родитель / законный представитель</h2>
+
+        <div class="form-grid">
+
+          <div class="field full">
+            <label>ФИО родителя</label>
+            <input
+              type="text"
+              id="parentName"
+              placeholder="ФИО родителя"
+            >
+          </div>
+
+          <div class="field">
+            <label>Телефон</label>
+            <input
+              type="tel"
+              id="parentPhone"
+              placeholder="+7 (___) ___-__-__"
+            >
+          </div>
+
+          <div class="field">
+            <label>Электронная почта</label>
+            <input
+              type="email"
+              id="parentEmail"
+              placeholder="example@mail.ru"
+            >
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Обучение -->
+
+      <div class="form-section">
+
+        <h2>📚 Обучение</h2>
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label>Предмет</label>
+
+            <select id="subject">
+
+              <option value="">Выберите предмет</option>
+              <option>Русский язык</option>
+              <option>Математика</option>
+              <option>Английский язык</option>
+              <option>Физика</option>
+              <option>Химия</option>
+              <option>Биология</option>
+              <option>История</option>
+              <option>Обществознание</option>
+              <option>Другое</option>
+
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Формат обучения</label>
+
+            <select id="format">
+
+              <option value="">Выберите формат</option>
+              <option>Индивидуально</option>
+              <option>Группа</option>
+
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Группа</label>
+
+            <input
+              type="text"
+              id="group"
+              placeholder="Название группы"
+            >
+          </div>
+
+          <div class="field">
+            <label>Преподаватель</label>
+
+            <input
+              type="text"
+              id="teacher"
+              placeholder="ФИО преподавателя"
+            >
+          </div>
+
+          <div class="field">
+            <label>Статус ученика</label>
+
+            <select id="status">
+
+              <option>Активный</option>
+              <option>На паузе</option>
+              <option>Завершил обучение</option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Дополнительно -->
+
+      <div class="form-section">
+
+        <h2>📝 Дополнительно</h2>
+
+        <div class="form-grid">
+
+          <div class="field full">
+
+            <label>Комментарий / заметка</label>
+
+            <textarea
+              id="notes"
+              placeholder="Дополнительная информация об ученике..."
+            ></textarea>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="form-buttons">
+
+        <button
+          type="submit"
+          class="primary-button"
+        >
+          Сохранить ученика
+        </button>
+
+        <button
+          type="button"
+          class="secondary-button"
+          onclick="showPage('studentsPage')"
+        >
+          Отмена
+        </button>
+
+      </div>
+
+    </form>
+
+  </section>
+
+
+  <!-- ===== КАРТОЧКА УЧЕНИКА ===== -->
+
+  <section id="studentDetailPage" class="page">
+
+    <div class="page-heading">
+
+      <h1>Карточка ученика</h1>
+
+      <button
+        class="secondary-button"
+        onclick="showPage('studentsPage')"
+      >
+        ← Назад
+      </button>
+
+    </div>
+
+    <div id="studentDetail"></div>
+
+  </section>
+
+</main>
+
+
+<!-- ===== НИЖНЕЕ МЕНЮ ===== -->
+
+<nav class="bottom-nav">
+
+  <a
+    href="#"
+    class="nav-item active"
+    onclick="showPage('homePage'); return false;"
+  >
+    <span class="nav-icon">🏠</span>
+    Главная
+  </a>
+
+  <a
+    href="#"
+    class="nav-item"
+    onclick="showPage('studentsPage'); return false;"
+  >
+    <span class="nav-icon">👨‍🎓</span>
+    Ученики
+  </a>
+
+  <a
+    href="#"
+    class="nav-item"
+    onclick="return false;"
+  >
+    <span class="nav-icon">📅</span>
+    Расписание
+  </a>
+
+  <a
+    href="#"
+    class="nav-item"
+    onclick="return false;"
+  >
+    <span class="nav-icon">📝</span>
+    Заявки
+  </a>
+
+  <a
+    href="#"
+    class="nav-item"
+    onclick="return false;"
+  >
+    <span class="nav-icon">☰</span>
+    Ещё
+  </a>
+
+</nav>
+
+
+<script>
+
+  /* ===== ДАННЫЕ ===== */
+
+  let students = JSON.parse(
+    localStorage.getItem("ruSchoolStudents") || "[]"
+  );
+
+
+  /* ===== ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ ===== */
+
+  function showPage(pageId) {
+
+    document.querySelectorAll(".page").forEach(function(page) {
+      page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    if (pageId === "studentsPage") {
+      renderStudents();
+    }
+
+    if (pageId === "homePage") {
+      updateDashboard();
+    }
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
+
+
+  /* ===== DASHBOARD ===== */
+
+  function updateDashboard() {
+
+    document.getElementById("studentCount").textContent =
+      students.length;
+  }
+
+
+  /* ===== ОТОБРАЖЕНИЕ УЧЕНИКОВ ===== */
+
+  function renderStudents() {
+
+    const list = document.getElementById("studentsList");
+
+    const search =
+      document.getElementById("studentSearch").value
+      .toLowerCase()
+      .trim();
+
+    const filtered = students.filter(function(student) {
+
+      return student.name
+        .toLowerCase()
+        .includes(search);
+
+    });
+
+
+    if (filtered.length === 0) {
+
+      list.innerHTML = `
+        <div class="schedule">
+          <div class="empty">
+            <div class="empty-icon">👨‍🎓</div>
+            <h3>Учеников пока нет</h3>
+            <p>
+              Добавьте первого ученика, чтобы он появился здесь.
+            </p>
+          </div>
+        </div>
+      `;
+
+      return;
+    }
+
+
+    list.innerHTML = filtered.map(function(student) {
+
+      return `
+        <button
+          class="student-card"
+          onclick="openStudent('${student.id}')"
+        >
+
+          <div class="student-name">
+            ${escapeHtml(student.name)}
+          </div>
+
+          <div class="student-info">
+
+            ${escapeHtml(student.className || "Класс не указан")}
+
+            ${student.city
+              ? " · " + escapeHtml(student.city)
+              : ""
+            }
+
+            <br>
+
+            ${escapeHtml(student.subject || "Предмет не указан")}
+
+          </div>
+
+          <span class="student-status">
+            ${escapeHtml(student.status)}
+          </span>
+
+        </button>
+      `;
+
+    }).join("");
+
+  }
+
+
+  /* ===== СОХРАНЕНИЕ УЧЕНИКА ===== */
+
+  document
+    .getElementById("studentForm")
+    .addEventListener("submit", function(event) {
+
+      event.preventDefault();
+
+
+      const student = {
+
+        id: Date.now().toString(),
+
+        name:
+          document.getElementById("studentName").value.trim(),
+
+        birth:
+          document.getElementById("studentBirth").value,
+
+        className:
+          document.getElementById("studentClass").value.trim(),
+
+        city:
+          document.getElementById("studentCity").value.trim(),
+
+        parentName:
+          document.getElementById("parentName").value.trim(),
+
+        parentPhone:
+          document.getElementById("parentPhone").value.trim(),
+
+        parentEmail:
+          document.getElementById("parentEmail").value.trim(),
+
+        subject:
+          document.getElementById("subject").value,
+
+        format:
+          document.getElementById("format").value,
+
+        group:
+          document.getElementById("group").value.trim(),
+
+        teacher:
+          document.getElementById("teacher").value.trim(),
+
+        status:
+          document.getElementById("status").value,
+
+        notes:
+          document.getElementById("notes").value.trim()
+
+      };
+
+
+      students.push(student);
+
+
+      localStorage.setItem(
+        "ruSchoolStudents",
+        JSON.stringify(students)
+      );
+
+
+      this.reset();
+
+      updateDashboard();
+
+      showPage("studentsPage");
+
+    });
+
+
+  /* ===== ОТКРЫТЬ КАРТОЧКУ ===== */
+
+  function openStudent(id) {
+
+    const student =
+      students.find(function(item) {
+        return item.id === id;
+      });
+
+
+    if (!student) return;
+
+
+    document.getElementById("studentDetail").innerHTML = `
+
+      <div class="detail-card">
+
+        <div class="detail-header">
+
+          <div class="detail-name">
+            ${escapeHtml(student.name)}
+          </div>
+
+          <span class="student-status">
+            ${escapeHtml(student.status)}
+          </span>
+
+        </div>
+
+
+        <div class="detail-body">
+
+
+          <div class="detail-section">
+
+            <h3>👨‍🎓 Ученик</h3>
+
+            ${detailRow("Дата рождения", student.birth)}
+            ${detailRow("Класс", student.className)}
+            ${detailRow("Город", student.city)}
+
+          </div>
+
+
+          <div class="detail-section">
+
+            <h3>👨‍👩‍👦 Родитель</h3>
+
+            ${detailRow("ФИО", student.parentName)}
+            ${detailRow("Телефон", student.parentPhone)}
+            ${detailRow("Email", student.parentEmail)}
+
+          </div>
+
+
+          <div class="detail-section">
+
+            <h3>📚 Обучение</h3>
+
+            ${detailRow("Предмет", student.subject)}
+            ${detailRow("Формат", student.format)}
+            ${detailRow("Группа", student.group)}
+            ${detailRow("Преподаватель", student.teacher)}
+            ${detailRow("Статус", student.status)}
+
+          </div>
+
+
+          <div class="detail-section">
+
+            <h3>📝 Дополнительно</h3>
+
+            ${detailRow("Комментарий", student.notes)}
+
+          </div>
+
+
+          <button
+            class="delete-button"
+            onclick="deleteStudent('${student.id}')"
+          >
+            Удалить ученика
+          </button>
+
+        </div>
+
+      </div>
+
+    `;
+
+
+    showPage("studentDetailPage");
+
+  }
+
+
+  /* ===== СТРОКА КАРТОЧКИ ===== */
+
+  function detailRow(label, value) {
+
+    return `
+
+      <div class="detail-row">
+
+        <div class="detail-label">
+          ${escapeHtml(label)}
+        </div>
+
+        <div class="detail-value">
+          ${escapeHtml(value || "Не указано")}
+        </div>
+
+      </div>
+
+    `;
+
+  }
+
+
+  /* ===== УДАЛЕНИЕ ===== */
+
+  function deleteStudent(id) {
+
+    if (!confirm("Удалить этого ученика?")) {
+      return;
+    }
+
+
+    students =
+      students.filter(function(student) {
+        return student.id !== id;
+      });
+
+
+    localStorage.setItem(
+      "ruSchoolStudents",
+      JSON.stringify(students)
+    );
+
+
+    updateDashboard();
+
+    showPage("studentsPage");
+
+  }
+
+
+  /* ===== БЕЗОПАСНЫЙ ВЫВОД ТЕКСТА ===== */
+
+  function escapeHtml(value) {
+
+    return String(value || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+
+  }
+
+
+  /* ===== ЗАПУСК ===== */
+
+  updateDashboard();
+
+</script>
 
 </body>
 </html>

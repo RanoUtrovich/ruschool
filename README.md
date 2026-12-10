@@ -2,55 +2,62 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Ru School — Панель управления</title>
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover"
+  >
+
+  <title>Ru School</title>
 
   <style>
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
     }
 
-    :root {
-      --bg: #f5f6f8;
-      --card: #ffffff;
-      --text: #172033;
-      --muted: #788195;
-      --border: #e6e9ef;
-      --accent: #172033;
-      --accent-light: #eef1f6;
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-width: 0;
+      overflow-x: hidden;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+      background: #f5f6f8;
+      color: #172033;
+      -webkit-text-size-adjust: 100%;
     }
 
-    /* Верхняя панель */
+    /* ===== ВЕРХНЯЯ ПАНЕЛЬ ===== */
 
     .topbar {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 18px 24px;
-      position: sticky;
-      top: 0;
-      z-index: 10;
+      width: 100%;
+      background: #ffffff;
+      border-bottom: 1px solid #e6e9ef;
     }
 
     .topbar-inner {
+      width: 100%;
       max-width: 1200px;
       margin: 0 auto;
+      padding: 16px 20px;
+
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
     .logo {
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 800;
       letter-spacing: -0.5px;
     }
@@ -58,20 +65,26 @@
     .profile {
       width: 40px;
       height: 40px;
+      flex: 0 0 40px;
+
       border-radius: 50%;
-      background: var(--accent-light);
+      background: #eef1f6;
+
       display: flex;
       align-items: center;
       justify-content: center;
+
       font-weight: 700;
     }
 
-    /* Основной контейнер */
+    /* ===== ОСНОВНАЯ ОБЛАСТЬ ===== */
 
     .container {
+      width: 100%;
       max-width: 1200px;
       margin: 0 auto;
-      padding: 28px 24px 100px;
+
+      padding: 24px 20px 90px;
     }
 
     .welcome {
@@ -79,175 +92,229 @@
     }
 
     .welcome h1 {
+      margin: 0 0 6px;
       font-size: 30px;
-      margin-bottom: 6px;
+      line-height: 1.15;
       letter-spacing: -0.7px;
     }
 
     .welcome p {
-      color: var(--muted);
+      margin: 0;
+      color: #788195;
       font-size: 15px;
     }
 
-    /* Статистика */
-
     .section-title {
-      font-size: 18px;
-      margin-bottom: 14px;
+      margin: 0 0 14px;
+      font-size: 19px;
+      line-height: 1.2;
     }
 
+    /* ===== СТАТИСТИКА ===== */
+
     .stats {
+      width: 100%;
+
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 28px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+
+      margin-bottom: 26px;
     }
 
     .stat {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
+      min-width: 0;
+
+      background: #ffffff;
+      border: 1px solid #e6e9ef;
+      border-radius: 15px;
+
+      padding: 18px;
     }
 
     .stat-label {
-      color: var(--muted);
+      margin-bottom: 9px;
+
+      color: #788195;
       font-size: 13px;
-      margin-bottom: 10px;
     }
 
     .stat-number {
-      font-size: 28px;
+      font-size: 27px;
       font-weight: 800;
+      line-height: 1;
     }
 
-    /* Быстрые действия */
+    /* ===== БЫСТРЫЕ ДЕЙСТВИЯ ===== */
 
     .actions {
+      width: 100%;
+
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
-      margin-bottom: 28px;
+
+      margin-bottom: 26px;
     }
 
     .action {
-      border: 1px solid var(--border);
-      background: var(--card);
+      width: 100%;
+      min-width: 0;
+
+      border: 1px solid #e6e9ef;
+      background: #ffffff;
       border-radius: 14px;
-      padding: 17px;
-      cursor: pointer;
+
+      padding: 16px;
+
       text-align: left;
       font-family: inherit;
-      transition: 0.2s;
-    }
-
-    .action:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+      cursor: pointer;
     }
 
     .action-icon {
-      font-size: 22px;
-      margin-bottom: 9px;
+      margin-bottom: 8px;
+      font-size: 21px;
     }
 
     .action-title {
-      font-weight: 700;
-      font-size: 14px;
       margin-bottom: 4px;
+
+      color: #2f80ed;
+      font-size: 14px;
+      font-weight: 700;
     }
 
     .action-text {
-      color: var(--muted);
+      color: #788195;
       font-size: 12px;
+      line-height: 1.35;
     }
 
-    /* Расписание */
+    /* ===== РАСПИСАНИЕ ===== */
 
     .schedule {
-      background: var(--card);
-      border: 1px solid var(--border);
+      width: 100%;
+
+      background: #ffffff;
+      border: 1px solid #e6e9ef;
       border-radius: 16px;
+
       overflow: hidden;
     }
 
     .schedule-header {
-      padding: 18px 20px;
-      border-bottom: 1px solid var(--border);
+      padding: 17px 18px;
+      border-bottom: 1px solid #e6e9ef;
+
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .schedule-header h2 {
-      font-size: 18px;
+      margin: 0;
+      font-size: 17px;
     }
 
     .date {
-      color: var(--muted);
-      font-size: 13px;
+      color: #788195;
+      font-size: 12px;
+      white-space: nowrap;
     }
 
     .empty {
-      padding: 45px 20px;
+      min-height: 250px;
+
+      padding: 40px 20px;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
       text-align: center;
     }
 
     .empty-icon {
-      font-size: 36px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      font-size: 34px;
     }
 
     .empty h3 {
+      margin: 0 0 6px;
       font-size: 16px;
-      margin-bottom: 6px;
     }
 
     .empty p {
-      color: var(--muted);
+      max-width: 360px;
+      margin: 0;
+
+      color: #788195;
       font-size: 13px;
+      line-height: 1.4;
     }
 
-    /* Нижняя навигация */
+    /* ===== НИЖНЯЯ НАВИГАЦИЯ ===== */
 
     .bottom-nav {
       display: none;
     }
 
-    /* Планшет */
+    /* ===== ПЛАНШЕТ ===== */
 
     @media (max-width: 850px) {
 
       .stats {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .actions {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    /* Телефон */
+    /* ===== ТЕЛЕФОН ===== */
 
     @media (max-width: 600px) {
 
-      .topbar {
-        padding: 15px 16px;
+      .topbar-inner {
+        padding: 14px 16px;
       }
 
       .logo {
         font-size: 21px;
       }
 
+      .profile {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+      }
+
       .container {
-        padding: 22px 15px 90px;
+        padding: 21px 14px 88px;
+      }
+
+      .welcome {
+        margin-bottom: 22px;
       }
 
       .welcome h1 {
         font-size: 25px;
       }
 
+      .welcome p {
+        font-size: 14px;
+      }
+
+      .section-title {
+        font-size: 18px;
+      }
+
       .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 9px;
         margin-bottom: 24px;
       }
@@ -257,52 +324,118 @@
         border-radius: 13px;
       }
 
+      .stat-label {
+        font-size: 12px;
+      }
+
       .stat-number {
         font-size: 23px;
       }
 
       .actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 9px;
+        margin-bottom: 24px;
       }
 
       .action {
-        padding: 15px;
+        padding: 14px;
+        border-radius: 13px;
+      }
+
+      .action-icon {
+        font-size: 20px;
+      }
+
+      .action-title {
+        font-size: 13px;
+      }
+
+      .action-text {
+        font-size: 11px;
       }
 
       .schedule-header {
-        padding: 16px;
+        padding: 15px;
       }
+
+      .empty {
+        min-height: 220px;
+        padding: 30px 15px;
+      }
+
+      /* Нижнее меню */
 
       .bottom-nav {
         position: fixed;
-        bottom: 0;
         left: 0;
         right: 0;
-        height: 65px;
-        background: rgba(255, 255, 255, 0.97);
-        border-top: 1px solid var(--border);
-        display: flex;
-        justify-content: space-around;
-        align-items: center;
-        z-index: 20;
+        bottom: 0;
+
+        width: 100%;
+        height: 64px;
+
+        padding-bottom: env(safe-area-inset-bottom);
+
+        background: rgba(255, 255, 255, 0.98);
+        border-top: 1px solid #e6e9ef;
+
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+
+        z-index: 100;
       }
 
       .nav-item {
+        min-width: 0;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
         text-decoration: none;
-        color: var(--muted);
-        font-size: 11px;
-        text-align: center;
+        color: #788195;
+
+        font-size: 10px;
+        line-height: 1;
       }
 
       .nav-icon {
-        display: block;
-        font-size: 20px;
-        margin-bottom: 3px;
+        margin-bottom: 4px;
+        font-size: 19px;
       }
 
       .nav-item.active {
-        color: var(--text);
+        color: #172033;
         font-weight: 700;
+      }
+    }
+
+    /* ===== ОЧЕНЬ МАЛЕНЬКИЕ ЭКРАНЫ ===== */
+
+    @media (max-width: 380px) {
+
+      .container {
+        padding-left: 11px;
+        padding-right: 11px;
+      }
+
+      .stats,
+      .actions {
+        gap: 7px;
+      }
+
+      .stat {
+        padding: 13px;
+      }
+
+      .action {
+        padding: 12px;
+      }
+
+      .welcome h1 {
+        font-size: 23px;
       }
     }
   </style>

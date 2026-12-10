@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Ru School — Dashboard</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6f8;
+      color: #1f2937;
+    }
+
+    .header {
+      background: white;
+      padding: 20px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      margin-bottom: 5px;
+    }
+
+    .header p {
+      color: #6b7280;
+      font-size: 14px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: 14px;
+      padding: 20px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .stat-card .title {
+      color: #6b7280;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .stat-card .number {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .menu-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .menu-card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 22px;
+      text-decoration: none;
+      color: #1f2937;
+      transition: 0.2s;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+    }
+
+    .icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .menu-card h3 {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .menu-card p {
+      color: #6b7280;
+      font-size: 13px;
+    }
+
+    @media (max-width: 800px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .menu {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 500px) {
+      .header {
+        padding: 16px;
+      }
+
+      .container {
+        padding: 15px;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .stat-card {
+        padding: 15px;
+      }
+
+      .stat-card .number {
+        font-size: 23px;
+      }
+
+      .menu {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .menu-card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <h1>Ru School</h1>
+    <p>Панель управления школой</p>
+  </header>
+
+  <main class="container">
+
+    <section class="stats">
+
+      <div class="stat-card">
+        <div class="title">Ученики</div>
+        <div class="number">0</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="title">Группы</div>
+        <div class="number">0</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="title">Занятия сегодня</div>
+        <div class="number">0</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="title">Выручка</div>
+        <div class="number">0 ₽</div>
+      </div>
+
+    </section>
+
+    <h2 class="menu-title">Управление</h2>
+
+    <section class="menu">
+
+      <a href="#" class="menu-card">
+        <div class="icon">👨‍🎓</div>
+        <h3>Ученики</h3>
+        <p>Карточки и данные учеников</p>
+      </a>
+
+      <a href="#" class="menu-card">
+        <div class="icon">👨‍👩‍👧</div>
+        <h3>Родители</h3>
+        <p>Контакты и информация</p>
+      </a>
+
+      <a href="#" class="menu-card">
+        <div class="icon">👨‍🏫</div>
+        <h3>Преподаватели</h3>
+        <p>Команда школы</p>
+      </a>
+
+      <a href="#" class="menu-card">
+        <div class="icon">👥</div>
+        <h3>Группы</h3>
+        <p>Учебные группы</p>
+      </a>
+
+      <a href="#" class="menu-card">
+        <div class="icon">📅</div>
+        <h3>Расписание</h3>
+        <p>Занятия и календарь</p>
+      </a>
+
+      <a href="#" class="menu-card">
+        <div class="icon">💳</div>
+        <h3>Оплаты</h3>
+        <p>Платежи и задолженности</p>
+      </a>
+
+      <a href="#" class="menu-card">
+        <div class="icon">📝</div>
+        <h3>Заявки</h3>
+        <p>Новые обращения</p>
+      </a>
+
+      <a href="#" class="menu-card">
+        <div class="icon">📊</div>
+        <h3>Статистика</h3>
+        <p>Показатели школы</p>
+      </a>
+
+    </section>
+
+  </main>
+
+</body>
+</html>
